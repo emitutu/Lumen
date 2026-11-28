@@ -27,7 +27,7 @@ private:
     // . is walkable floor
     char tiles[rows][columns + 1] = {
         "**********",
-        "*........*",
+        "*.......**",
         "*...*....*",
         "**..*....*",
         "*....*...*",
@@ -793,6 +793,7 @@ public:
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+<meta http-equiv="refresh" content ="1">
     <meta name="viewport" content = "width = device-width, initial-scale=1">
     <title> Lumen </title>
     
@@ -818,7 +819,7 @@ text-align: center;
 </head>
 <body>
 <img src="lumenmap.svg" alt="Lumen map and story">
-<p> Choose an action in the console, then refresh to see the result.</p>
+<p> Choose an action in the console, the result will show here.</p>
 </body>
 </html>
 )HTML" ;
