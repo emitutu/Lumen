@@ -454,13 +454,14 @@ private:
         std::cout << "1. Look around\n";
         std::cout << "2. Search nearby\n";
         std::cout << "3. Switch on the light\n";
-        std::cout << "4. Move\n";
         std::cout << "5. Quit\n";
         std::cout << "6. Enter drawer code\n";
         std::cout << "7. Take the key\n";
         std::cout << "8. Open the exit\n";
         std::cout << "9. Read your notes\n";
         std::cout << "10. Get a direction hint\n";
+        std::cout << "\n Type up, down, left, right to move.\n";
+        std::cout << "Press enter to repeat your last direction.\n";
         std::cout << "> " ;
     }
     void lookAround() {
@@ -534,17 +535,27 @@ private:
             message = "It is too dark to walk. You need to find and switch on a light.";
             return;
         }
-            std::cout << "\nWhich direction do you want to go? Enter up, down, left, right:\n> ";
+            std::cout << "\nWhich direction do you want to go? Enter up, down, left, right:\n> "
+        << "\nPress enter to repeat your last move.\n> ";
         
         std::string direction;
         
         if (!std::getline(std::cin, direction)) {
             return;
         }
+        if (direction.empty()){
+            direction = lastdirection;
+        }
+        if (direction.empty()) {
+            message = "Choose a direction." ;
+            return;
+        }
         if (direction !="up" && direction != "down" && direction != "left" && direction != "right") {
             message = "Unknown direction. Enter up, down, left or right." ;
             return;
         }
+        lastdirection = direction;
+        
         if (map.moveplayer(direction)) {
             message = "You move " + direction + ", carrying the lamp.";
         } else {
@@ -704,6 +715,7 @@ private:
             std::cout << "\nBFS shortest"<< steps << "steps.\n";
             message = "move " + direction + " toward your next objective. " + std::to_string(steps) + "steps to its tile";
         }
+    std::string lastdirection;
 
     
 public:
@@ -720,6 +732,31 @@ public:
             if (!std::getline(std::cin, choice)) {
                 return;
             }
+            if(choice.empty() ||
+                choice == "up" ||
+                choice == "down" ||
+                choice == "left" ||
+               choice == "right") {
+                
+                if (!lampOn) {
+                    message = "Switch on the lamp first.";
+                }
+                else{
+                    if(!choice.empty()) {
+                        lastdirection = choice;
+                    }
+                    if (lastdirection.empty()) {
+                        message = "Choose a direction: up down left right";
+                    }
+                    else if (map.moveplayer(lastdirection)) {
+                        message = "You move " + lastdirection + ".";
+                    }
+                    else {
+                        message = "A wall is blocking your way.";
+                    }
+                }
+            }
+                
             if (choice == "1") {
                 lookAround();
             }
@@ -728,9 +765,6 @@ public:
             }
             else if (choice == "3") {
                 switchoLight();
-            }
-            else if (choice == "4") {
-                walkForward();
             }
             else if (choice == "5") {
                 message = "Closing Lumen.";
@@ -752,8 +786,9 @@ public:
             else if (choice == "10") {
                 showhint();
             }
+            
             else {
-                message = "Invalid choice. Enter a number from 1 to 10.";
+                message = "Enter 1 to 10, a direction, or press enter to move again";
             }
             updatemap();
         }
