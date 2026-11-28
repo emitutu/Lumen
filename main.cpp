@@ -454,12 +454,12 @@ private:
         std::cout << "1. Look around\n";
         std::cout << "2. Search nearby\n";
         std::cout << "3. Switch on the light\n";
-        std::cout << "5. Quit\n";
-        std::cout << "6. Enter drawer code\n";
-        std::cout << "7. Take the key\n";
-        std::cout << "8. Open the exit\n";
-        std::cout << "9. Read your notes\n";
-        std::cout << "10. Get a direction hint\n";
+        std::cout << "4. Quit\n";
+        std::cout << "5. Enter drawer code\n";
+        std::cout << "6. Take the key\n";
+        std::cout << "7. Open the exit\n";
+        std::cout << "8. Read your notes\n";
+        std::cout << "9. Get a direction hint\n";
         std::cout << "\n Type up, down, left, right to move.\n";
         std::cout << "Press enter to repeat your last direction.\n";
         std::cout << "> " ;
@@ -766,24 +766,24 @@ public:
             else if (choice == "3") {
                 switchoLight();
             }
-            else if (choice == "5") {
+            else if (choice == "4") {
                 message = "Closing Lumen.";
                 updatemap();
                 return;
                 
-            } else if (choice == "6") {
+            } else if (choice == "5") {
                 openDrawer();
             }
-            else if (choice == "7") {
+            else if (choice == "6") {
                 takekey();
             }
-            else if (choice == "8") {
+            else if (choice == "7") {
                 openExit();
             }
-            else if (choice == "9") {
+            else if (choice == "8") {
                 readnotes();
             }
-            else if (choice == "10") {
+            else if (choice == "9") {
                 showhint();
             }
             
